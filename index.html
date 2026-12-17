@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wyniki Matur – Mapa Polski</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ NAGŁÓWEK ══════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="brand-icon">M</div>
+    <div class="brand-text">
+      <span class="brand-title" id="brand-title">Wyniki Matur 2026</span>
+      <span class="brand-sub">Formuła 2023 · szkoły ponadpodstawowe</span>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="control-group">
+      <span class="control-label">Rok</span>
+      <div class="btn-group" id="btn-year">
+        <button class="btn" data-val="2023">2023</button>
+        <button class="btn" data-val="2024">2024</button>
+        <button class="btn" data-val="2025">2025</button>
+        <button class="btn active" data-val="2026">2026</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Przedmiot</span>
+      <div class="btn-group" id="btn-subject">
+        <button class="btn active" data-val="pl">Polski</button>
+        <button class="btn" data-val="ang">Angielski</button>
+        <button class="btn" data-val="mat">Matematyka</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Miara</span>
+      <div class="btn-group" id="btn-metric">
+        <button class="btn active" data-val="sredni">Średni wynik</button>
+        <button class="btn" data-val="zdaw">Zdawalność</button>
+        <button class="btn" data-val="med">Mediana</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ BREADCRUMB ════════════════════════════════════════════════════════ -->
+<div class="breadcrumb" id="breadcrumb">
+  <span class="crumb active" id="crumb-polska" onclick="App.goPolska()">🇵🇱 Polska</span>
+  <span class="crumb-sep" id="crumb-sep-woj" style="display:none">›</span>
+  <span class="crumb" id="crumb-woj" style="display:none"></span>
+  <span class="crumb-hint" id="crumb-hint">Kliknij województwo aby zobaczyć szczegóły</span>
+</div>
+
+<!-- ══ GŁÓWNY UKŁAD ══════════════════════════════════════════════════════ -->
+<div class="layout" id="layout">
+
+  <!-- PANEL LEWY: tabela rankingowa -->
+  <div class="rank-panel" id="rank-panel">
+    <div class="rank-header">
+      <div class="rank-title" id="rank-title">Ranking województw</div>
+      <div class="rank-sub" id="rank-sub">według średniego wyniku</div>
+    </div>
+    <div class="rank-scroll" id="rank-list"></div>
+  </div>
+
+  <!-- MAPA -->
+  <div class="map-wrap" id="map-wrap">
+    <div id="map"></div>
+    <!-- LEGENDA -->
+    <div class="legend" id="legend">
+      <div class="legend-title" id="legend-title">Średni wynik – Polski (%)</div>
+      <div class="legend-gradient"></div>
+      <div class="legend-labels">
+        <span id="leg-min"></span>
+        <span id="leg-mid"></span>
+        <span id="leg-max"></span>
+      </div>
+      <div class="legend-na"><span class="dot-na"></span>Brak danych</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ LOADER ════════════════════════════════════════════════════════════ -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-box">
+    <div class="loader-spinner"></div>
+    <div class="loader-text" id="loader-text">Ładowanie danych...</div>
+  </div>
+</div>
+
+<!-- ══ TOOLTIP ═══════════════════════════════════════════════════════════ -->
+<div class="tooltip" id="tooltip" style="display:none"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
